@@ -6,7 +6,7 @@
 
 ## English
 
-An MV3 extension for Brave (and other Chromium browsers) that plays only the audio of YouTube, Twitch and Kick streams, so the video is neither downloaded nor decoded.
+An MV3 extension for Brave (and other Chromium browsers) that plays only the audio of YouTube, Twitch and Kick streams, so the video is neither downloaded nor decoded. It also has a tab volume controller, a page theme switch and a media download tab.
 
 ### Why
 
@@ -38,7 +38,7 @@ The YouTube, Twitch and Kick paths rely on undocumented site internals and can b
 
 ### Install
 
-1. Get the extension folder: either download `audio-only-v0.4.1.zip` from the [Releases](../../releases) page and **unzip it**, or clone this repo and use its [extension/](extension/) folder.
+1. Get the extension folder: either download `audio-only-v0.5.0.zip` from the [Releases](../../releases) page and **unzip it**, or clone this repo and use its [extension/](extension/) folder.
 2. Open `brave://extensions` (or `chrome://extensions`).
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and select the unzipped folder (or `extension/`), i.e. the one containing `manifest.json`.
@@ -52,6 +52,10 @@ The browser reads the extension from that folder; moving or deleting it removes 
 - **Add a site:** open the page, click the extension icon, press **Add this site**, and grant the permission the browser asks for. Reload the page. Remove it with **Remove this site** or from the list in the popup. Built-in sites and non-http(s) pages cannot be added.
 - **Back to video:** the cover that replaces the player has a **Back to video** button that restores the normal player.
 - **Tab volume controller:** the **Volume** section of the popup lists tabs that are playing sound, muted tabs and tabs you have set a level for. Each row has the favicon, the title (click it to switch to that tab), a 0–100 slider and a mute button. The slider sets `volume` on every `<video>`/`<audio>` in the tab (including ones added later) and re-applies it if the site changes it; the value lasts until the tab is closed. Muting uses the browser's tab mute, which works on every site. The slider only works on YouTube, Twitch, Kick and sites you added; other tabs show it disabled, and their title and address are hidden unless you press **Show tab names**, which asks for the optional `tabs` permission (used only to list the name and icon of tabs that play sound; nothing is stored or sent). Revoking the permission restores the hidden-names behavior. Setting a level of 100% hands control back to the site's own volume bar. Boosting above 100% is not supported.
+- **Page theme:** the **Sayfa teması** section switches the current page between default, light and dark. The choice is stored per site and re-applied after a reload on YouTube, Twitch, Kick and sites you added; elsewhere it lasts until the page reloads.
+- **Download tab:** the **İndir** tab of the popup lists media found in the current page or in open YouTube tabs, and saves it as audio or video. It handles YouTube, direct media files (MP4, WebM, MP3, …) and HLS (`.m3u8`) streams. HLS downloads run in a separate tab that must stay open. To find media in players embedded from other domains, it asks once for access to all sites; this is optional and can be revoked in the browser's extension settings. Only download content you own or have permission to download; a site's terms may forbid it.
+
+The popup is in Turkish only.
 
 ### Known limits
 
@@ -62,6 +66,7 @@ Details in [docs/known-issues.md](docs/known-issues.md).
 - Twitch may occasionally stall after the switch to `audio_only`; the extension waits 5 s of playback before switching.
 - Kick may show a Cloudflare bot check to automated browsers; this affects the tests, not the extension.
 - Volume controller: only the top frame of a page is controlled (not embedded iframe players), and a level below 100% overrides the site's own volume bar.
+- Downloads: DRM-protected video, DASH (`.mpd`) and YouTube live are not supported. YouTube video is limited to streams that already contain both picture and sound, so high resolutions are usually missing and some videos offer audio only. HLS files are assembled in memory and saved as `.ts` or `.mp4`.
 
 ### Tests
 
@@ -83,7 +88,7 @@ Thanks to [ganeshkumar269/audio-only-for-youtube](https://github.com/ganeshkumar
 
 ## Türkçe
 
-Brave (ve diğer Chromium tabanlı tarayıcılar) için MV3 uzantısı: YouTube, Twitch ve Kick'te yalnız sesi oynatır; video ne indirilir ne çözülür.
+Brave (ve diğer Chromium tabanlı tarayıcılar) için MV3 uzantısı: YouTube, Twitch ve Kick'te yalnız sesi oynatır; video ne indirilir ne çözülür. Ayrıca sekme ses kontrolcüsü, sayfa teması ve medya indirme sekmesi içerir.
 
 ### Neden
 
@@ -115,7 +120,7 @@ YouTube, Twitch ve Kick yolları belgelenmemiş site iç yapılarına dayanır; 
 
 ### Kurulum
 
-1. Uzantı klasörünü edinin: [Releases](../../releases) sayfasından `audio-only-v0.4.1.zip` dosyasını indirip **açın**, ya da depoyu klonlayıp [extension/](extension/) klasörünü kullanın.
+1. Uzantı klasörünü edinin: [Releases](../../releases) sayfasından `audio-only-v0.5.0.zip` dosyasını indirip **açın**, ya da depoyu klonlayıp [extension/](extension/) klasörünü kullanın.
 2. `brave://extensions` (veya `chrome://extensions`) adresini açın.
 3. **Geliştirici modu**nu açın.
 4. **Paketlenmemiş öğe yükle**'ye tıklayıp zip'ten çıkan klasörü (ya da `extension/`) seçin; içinde `manifest.json` olan klasör.
@@ -129,6 +134,8 @@ Tarayıcı uzantıyı bu klasörden okur; klasörü silerseniz veya taşırsanı
 - **Site ekleme:** sayfayı açın, uzantı simgesine tıklayın, **Bu siteyi ekle**'ye basın ve tarayıcının istediği izni verin. Sayfayı yenileyin. Kaldırmak için **Bu siteyi kaldır** ya da popup'taki listeden **Kaldır**. Yerleşik siteler ve http/https dışı sayfalar eklenemez.
 - **Videoya dön:** oynatıcının yerini alan kapaktaki **Videoya dön** düğmesi normal oynatıcıyı geri getirir.
 - **Sekme ses kontrolcüsü:** popup'taki **Ses** bölümü, ses çalan sekmeleri, sessize alınmış sekmeleri ve düzeyini ayarladığınız sekmeleri listeler. Her satırda favicon, başlık (tıklayınca o sekmeye geçer), 0–100 kaydırıcı ve sessize alma düğmesi vardır. Kaydırıcı, sekmedeki tüm `<video>`/`<audio>` öğelerinin `volume` değerini ayarlar (sonradan eklenenler dahil) ve site değiştirirse yeniden uygular; değer sekme kapanana kadar korunur. Sessize alma tarayıcının sekme susturmasını kullanır ve her sitede çalışır. Kaydırıcı yalnız YouTube, Twitch, Kick ve eklediğiniz sitelerde çalışır; diğer sekmelerde devre dışı görünür ve başlık ve adresleri, **Sekme adlarını göster** düğmesiyle isteğe bağlı `tabs` izni verilmedikçe gizlidir (izin yalnız ses çalan sekmelerin adını ve simgesini listelemek için kullanılır; hiçbir veri kaydedilmez/gönderilmez). İzin geri alınırsa eski davranışa dönülür. %100'e getirmek kontrolü sitenin kendi ses çubuğuna geri verir. %100 üstüne yükseltme desteklenmez.
+- **Sayfa teması:** popup'taki **Sayfa teması** bölümü geçerli sayfayı varsayılan, aydınlık ya da karanlık yapar. Seçim site bazında saklanır; YouTube, Twitch, Kick ve eklediğiniz sitelerde yenilemeden sonra yeniden uygulanır, diğer sitelerde sayfa yenilenene kadar sürer.
+- **İndir sekmesi:** popup'taki **İndir** sekmesi, geçerli sayfada ya da açık YouTube sekmelerinde bulunan medyayı listeler ve ses veya video olarak kaydeder. YouTube, doğrudan medya dosyaları (MP4, WebM, MP3 vb.) ve HLS (`.m3u8`) akışlarını destekler. HLS indirmesi ayrı bir sekmede çalışır; bu sekme açık kalmalıdır. Başka alan adından gömülü oynatıcılardaki medyayı bulmak için bir kez tüm sitelere erişim izni ister; izin isteğe bağlıdır ve tarayıcının uzantı ayarlarından geri alınabilir. Yalnız size ait ya da indirme izniniz olan içeriği indirin; sitenin koşulları indirmeyi yasaklıyor olabilir.
 
 ### Bilinen sınırlar
 
@@ -139,6 +146,7 @@ Ayrıntı: [docs/known-issues.md](docs/known-issues.md).
 - Twitch'te oynatıcı `audio_only` geçişinden sonra ara sıra duraklayabilir; uzantı geçişi oynatmanın ilk 5 sn'sinden sonra yapar.
 - Kick, otomasyona Cloudflare bot kontrolü gösterebilir; bu uzantıyı değil testleri etkiler.
 - Ses kontrolcüsü: yalnız sayfanın üst çerçevesi denetlenir (gömülü iframe oynatıcılar değil) ve %100 altı bir düzey sitenin kendi ses çubuğunu geçersiz kılar.
+- İndirme: DRM korumalı video, DASH (`.mpd`) ve YouTube canlı desteklenmez. YouTube'da yalnız görüntü ve sesi birlikte içeren akışlar sunulur; bu yüzden yüksek çözünürlükler çoğunlukla bulunmaz, bazı videolarda yalnız ses çıkar. HLS dosyaları bellekte birleştirilir, `.ts` ya da `.mp4` olarak kaydedilir.
 
 ### Testler
 
