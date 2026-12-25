@@ -41,6 +41,14 @@ const browserGlobals = {
   CustomEvent: 'readonly',
   MediaSource: 'readonly',
   globalThis: 'readonly',
+  navigator: 'readonly',
+  fetch: 'readonly',
+  Blob: 'readonly',
+  Uint8Array: 'readonly',
+  DataView: 'readonly',
+  TextDecoder: 'readonly',
+  AbortController: 'readonly',
+  crypto: 'readonly',
   chrome: 'readonly',
 };
 

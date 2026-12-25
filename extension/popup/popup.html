@@ -7,41 +7,119 @@
 </head>
 <body>
   <h1>🎧 Only Audio</h1>
-  <label class="row main">
-    <span>Uzantı açık</span>
-    <input type="checkbox" id="toggle-enabled">
-  </label>
-  <div class="sites">
-    <label class="row">
-      <span>YouTube</span>
-      <input type="checkbox" id="toggle-youtube">
+  <nav class="tabs" role="tablist" aria-label="Bölümler">
+    <button type="button" id="tab-btn-main" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-panel-main">Ayarlar</button>
+    <button type="button" id="tab-btn-download" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-download">İndir</button>
+  </nav>
+
+  <div id="tab-panel-main" role="tabpanel" aria-labelledby="tab-btn-main">
+    <label class="row main">
+      <span>Uzantı açık</span>
+      <input type="checkbox" id="toggle-enabled">
     </label>
-    <label class="row">
-      <span>Twitch</span>
-      <input type="checkbox" id="toggle-twitch">
-    </label>
-    <label class="row">
-      <span>Kick</span>
-      <input type="checkbox" id="toggle-kick">
-    </label>
-  </div>
-  <section class="volume">
-    <h2>Ses</h2>
-    <ul id="volume-list"></ul>
-    <div id="tabnames" class="tabnames" hidden>
-      <button type="button" id="tabnames-btn">Sekme adlarını göster</button>
-      <p class="note">Yalnız ses çalan sekmelerin adını ve simgesini listelemek için kullanılır, hiçbir veri kaydedilmez/gönderilmez.</p>
+    <div class="sites">
+      <label class="row">
+        <span>YouTube</span>
+        <input type="checkbox" id="toggle-youtube">
+      </label>
+      <label class="row">
+        <span>Twitch</span>
+        <input type="checkbox" id="toggle-twitch">
+      </label>
+      <label class="row">
+        <span>Kick</span>
+        <input type="checkbox" id="toggle-kick">
+      </label>
     </div>
-    <p id="volume-empty" class="note" hidden>Ses çalan ya da sessize alınmış sekme yok.</p>
-  </section>
-  <section class="custom">
-    <h2>Diğer siteler</h2>
-    <div id="current-host" class="host"></div>
-    <button type="button" id="toggle-site" disabled>Bu siteyi ekle</button>
-    <p id="site-msg" class="note" hidden></p>
-    <ul id="custom-list"></ul>
-  </section>
-  <p id="note" class="note" hidden>Açık sekmeleri yenileyin.</p>
+    <section class="theme">
+      <div class="theme-head">
+        <h2>Sayfa teması</h2>
+        <span id="theme-host" class="theme-host">—</span>
+      </div>
+      <div class="theme-seg" role="group" aria-label="Sayfa teması">
+        <button type="button" id="theme-auto" class="theme-btn active" aria-pressed="true">Varsayılan</button>
+        <button type="button" id="theme-light" class="theme-btn" aria-pressed="false">☀️ Aydınlık</button>
+        <button type="button" id="theme-dark" class="theme-btn" aria-pressed="false">🌙 Karanlık</button>
+      </div>
+      <p id="theme-msg" class="note" hidden></p>
+    </section>
+    <section class="volume">
+      <h2>Ses</h2>
+      <ul id="volume-list"></ul>
+      <div id="tabnames" class="tabnames" hidden>
+        <button type="button" id="tabnames-btn">Sekme adlarını göster</button>
+        <p class="note">Yalnız ses çalan sekmelerin adını ve simgesini listelemek için kullanılır, hiçbir veri kaydedilmez/gönderilmez.</p>
+      </div>
+      <p id="volume-empty" class="note" hidden>Ses çalan ya da sessize alınmış sekme yok.</p>
+    </section>
+    <section class="custom">
+      <h2>Diğer siteler</h2>
+      <div id="current-host" class="host"></div>
+      <button type="button" id="toggle-site" disabled>Bu siteyi ekle</button>
+      <p id="site-msg" class="note" hidden></p>
+      <ul id="custom-list"></ul>
+    </section>
+    <p id="note" class="note" hidden>Açık sekmeleri yenileyin.</p>
+  </div>
+
+  <div id="tab-panel-download" class="dl-panel" role="tabpanel" aria-labelledby="tab-btn-download" hidden>
+    <div id="dl-header-wrap" class="dl-header">
+      <span id="dl-status" class="dl-status">Videolar taranıyor…</span>
+      <button type="button" id="dl-refresh-btn" class="dl-icon-btn" title="Sayfayı ve sekmeleri yenile">↻ Yenile</button>
+    </div>
+
+    <div id="dl-perm-box" class="dl-perm" hidden>
+      <p class="dl-perm-title">Dizi / film sitelerinde (iframe &amp; HLS) yakalama</p>
+      <p class="note">Başka alan adından gömülü oynatıcılardaki (.m3u8 / .mp4) videoları yakalamak için bir kez izin verin, ardından videoyu oynatın.</p>
+      <button type="button" id="dl-grant-perm">Tüm sitelerde video yakalamayı aç</button>
+    </div>
+
+    <div id="dl-empty" class="dl-empty" hidden>
+      <p id="dl-empty-text" class="note">Bu sayfada veya açık YouTube sekmelerinde indirilebilir video bulunamadı.</p>
+    </div>
+
+    <div id="dl-video-wrap" hidden>
+      <div id="dl-tab-picker-wrap" class="dl-field" hidden>
+        <label for="dl-tab-select">Açık videolar</label>
+        <select id="dl-tab-select"></select>
+      </div>
+
+      <div class="dl-card">
+        <img id="dl-thumb" class="dl-thumb" alt="">
+        <div class="dl-meta">
+          <div id="dl-title" class="dl-title"></div>
+          <div id="dl-badge" class="dl-badge"></div>
+        </div>
+      </div>
+
+      <div class="dl-mode" role="group" aria-label="İndirme türü">
+        <button type="button" id="dl-mode-audio" class="dl-seg active" aria-pressed="true">🎵 Ses</button>
+        <button type="button" id="dl-mode-video" class="dl-seg" aria-pressed="false">🎬 Video</button>
+      </div>
+
+      <div class="dl-field">
+        <label id="dl-stream-label" for="dl-stream-select">Ses formatı</label>
+        <select id="dl-stream-select" disabled></select>
+      </div>
+
+      <label class="row dl-saveas">
+        <span>İndirirken klasör sor</span>
+        <input type="checkbox" id="dl-saveas">
+      </label>
+
+      <button type="button" id="dl-start-btn" class="dl-primary" disabled>İndir</button>
+      <p id="dl-msg" class="note" hidden></p>
+    </div>
+
+    <section id="dl-jobs-wrap" class="dl-jobs-wrap" hidden>
+      <div class="dl-jobs-head">
+        <h2>İndirmeler</h2>
+        <button type="button" id="dl-clear-btn" class="dl-link-btn">Temizle</button>
+      </div>
+      <ul id="dl-jobs-list"></ul>
+    </section>
+  </div>
+
   <script type="module" src="popup.js"></script>
 </body>
 </html>

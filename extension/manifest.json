@@ -4,7 +4,7 @@
   "version": "0.4.1",
   "description": "YouTube, Twitch ve Kick'te yalnız sesi oynatır; eklediğiniz sitelerde videoyu gizler. Video indirmeyi ve çözmeyi azaltır.",
   "minimum_chrome_version": "120",
-  "permissions": ["storage", "scripting", "activeTab", "declarativeNetRequestWithHostAccess"],
+  "permissions": ["storage", "scripting", "activeTab", "declarativeNetRequestWithHostAccess", "downloads", "webRequest"],
   "optional_permissions": ["tabs"],
   "optional_host_permissions": ["*://*/*"],
   "host_permissions": [
@@ -15,7 +15,12 @@
     "*://*.live-video.net/*"
   ],
   "background": { "service_worker": "background/sw.js", "type": "module" },
-  "action": { "default_title": "Only Audio", "default_popup": "popup/popup.html" },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Only Audio",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
   "content_scripts": [
     {
       "matches": ["*://www.youtube.com/*", "*://www.twitch.tv/*", "*://kick.com/*", "*://www.kick.com/*"],

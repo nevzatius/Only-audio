@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Only Audio — Video İndirici</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 20px;
+      font: 14px/1.5 system-ui, "Segoe UI", sans-serif;
+    }
+    h1 { margin: 0 0 6px; font-size: 18px; }
+    .sub { font-size: 13px; opacity: 0.78; margin: 0 0 18px; word-break: break-word; }
+    .card {
+      padding: 16px;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      border-radius: 10px;
+    }
+    .track {
+      height: 10px;
+      border-radius: 5px;
+      background: rgba(128, 128, 128, 0.25);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: #2e8b57;
+      transition: width 150ms linear;
+    }
+    .stats { display: flex; justify-content: space-between; font-size: 13px; opacity: 0.85; }
+    .err { color: #d9534f; margin-top: 10px; font-size: 13px; }
+    .actions { display: flex; gap: 8px; margin-top: 16px; }
+    button { padding: 7px 14px; font: inherit; cursor: pointer; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🎧 Only Audio — Video İndirici</h1>
+  <p id="title" class="sub">Hazırlanıyor…</p>
+  <div class="card">
+    <div id="status">HLS oynatma listesi alınıyor…</div>
+    <div class="track"><div id="fill" class="fill"></div></div>
+    <div class="stats">
+      <span id="seg-info">0 / 0 parça</span>
+      <span id="size-info">0 MB</span>
+    </div>
+    <div id="error" class="err" hidden></div>
+    <div class="actions">
+      <button type="button" id="cancel-btn">İptal</button>
+      <button type="button" id="show-btn" hidden>Klasörde göster</button>
+    </div>
+  </div>
+  <script type="module" src="hls-runner.js"></script>
+</body>
+</html>

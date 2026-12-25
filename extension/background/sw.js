@@ -1,5 +1,7 @@
 import { SITES, isSiteActive, normalize, genericScriptId, GENERIC_ID_PREFIX } from '../shared/settings.js';
 import { syncVolumeScripts } from './volume.js';
+import { syncThemeScripts } from './theme.js';
+import { syncHlsSnifferScripts } from './download.js';
 
 async function readSettings() {
   const raw = await chrome.storage.local.get(['enabled', 'sites', 'customSites']);
@@ -89,6 +91,8 @@ export function sync() {
       for (const name of Object.keys(SITES)) await syncSite(name, settings);
       await syncCustomSites(settings);
       await syncVolumeScripts(settings.customSites); // ses kontrolcüsü ana anahtara bağlı değil
+      await syncThemeScripts(); // sayfa teması ana anahtara bağlı değil
+      await syncHlsSnifferScripts(); // gizli HLS yakalayıcı yalnız izin verilirse etkin
     })
     .catch((err) => console.warn('[only-audio] sync hatası:', err));
   return chain;

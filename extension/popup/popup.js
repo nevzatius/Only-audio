@@ -1,5 +1,7 @@
 import { normalize, originPatternFor, patternHost, isBuiltInHost } from '../shared/settings.js';
 import { initVolume } from './volume.js';
+import { initDownload } from './download.js';
+import { initTheme } from './theme.js';
 
 const enabledEl = document.getElementById('toggle-enabled');
 const siteEls = {
@@ -133,4 +135,6 @@ siteBtn.addEventListener('click', () => {
 enabledEl.addEventListener('change', save);
 for (const el of Object.values(siteEls)) el.addEventListener('change', save);
 initVolume({ addSite });
+initDownload();
+initTheme();
 load();
